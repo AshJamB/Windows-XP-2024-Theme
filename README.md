@@ -1,6 +1,6 @@
 # Windows XP 2024 – Taskbar Theme
 
-A Windows 11 taskbar theme that recreates the look of the **"Windows XP 2024 Edition"** concept video by designer **AR 4789**, built for the [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) mod in [Windhawk](https://windhawk.net).
+A Windows 11 taskbar theme that recreates the look of the [**"Windows XP 2024"** concept video](https://www.youtube.com/watch?v=YLFUl9MW_Ks) by designer [**AR 4789**](https://www.youtube.com/@AbdiRPC4789), built for the [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) mod in [Windhawk](https://windhawk.net).
 
 > Made by Ash ([AshJam](https://jamshark.co.uk)). Free to use. If it brightens up your desktop, you can [buy me a coffee](https://buymeacoffee.com/ashjam) ☕
 
@@ -102,7 +102,7 @@ If you'd rather not run a script:
 
 ## Credits
 
-- **Concept design:** AR 4789, "Windows XP 2024 Edition" (YouTube). This is a fan recreation and isn't affiliated with the designer or with Microsoft.
+- **Concept design:** AR 4789, ["Windows XP 2024"](https://www.youtube.com/watch?v=YLFUl9MW_Ks) on YouTube (January 2024). This is a fan recreation and isn't affiliated with the designer or with Microsoft.
 - **Base theme and element targets:** the WinXP theme by m417z in [ramensoftware/windows-11-taskbar-styling-guide](https://github.com/ramensoftware/windows-11-taskbar-styling-guide).
 - **XP flag in the Start button:** "Unofficial Windows logo variant – 2002–2012 (Multicolored)" by Codename Lisa, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unofficial_Windows_logo_variant_-_2002%E2%80%932012_(Multicolored).svg).
 - Windows and the Windows logo are trademarks of Microsoft Corporation.
