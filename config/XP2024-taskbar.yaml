@@ -1,0 +1,99 @@
+styleConstants:
+  - // XP 2024 taskbar, based on the AR 4789 "Windows XP 2024 Edition" concept.
+  - // Built on the official WinXP theme from ramensoftware/windows-11-taskbar-styling-guide.
+  - // Rotates the gradients so their top is at the taskbar's inner edge if you move the taskbar.
+  - GradientAngle={{taskbarDock==`left`?90:taskbarDock==`right`?-90:taskbarDock==`top`?180:0}}
+  - Vertical=(taskbarDock==`left`?1:taskbarDock==`right`)
+  - StartPill=C:\XP2024\start-pill.png
+  - StartHover=C:\XP2024\start-hover.png
+  - StartPressed=C:\XP2024\start-pressed.png
+controlStyles:
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid@DockingStates
+    styles:
+      - Tag=horizontal
+      - Tag@DockedTop=top
+      - Tag@DockedLeft=left
+      - Tag@DockedRight=right
+      - Tag=>taskbarDock
+  - target: Rectangle#BackgroundStroke
+    styles:
+      - Fill:=<LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"> <LinearGradientBrush.RelativeTransform><RotateTransform CenterX="0.5" CenterY="0.5" Angle="$GradientAngle" /></LinearGradientBrush.RelativeTransform> <GradientStop Color="#4A88EE" Offset="0.0" /> <GradientStop Color="#3577EA" Offset="0.06" /> <GradientStop Color="#2364E9" Offset="0.2" /> <GradientStop Color="#1A5AE4" Offset="0.35" /> <GradientStop Color="#1957E2" Offset="0.7" /> <GradientStop Color="#2156D7" Offset="1.0" /></LinearGradientBrush>
+      - VerticalAlignment=Stretch
+      - Height=Auto
+      - HorizontalAlignment=Stretch
+      - Width=Auto
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill:=<LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1"> <GradientStop Color="#4A88EE" Offset="0.0" /> <GradientStop Color="#2364E9" Offset="0.2" /> <GradientStop Color="#1957E2" Offset="0.7" /> <GradientStop Color="#2156D7" Offset="1.0" /></LinearGradientBrush>
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton]
+    styles:
+      - Margin={{$Vertical?0:`-9,0,10,0`}}
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel
+    styles:
+      - Padding=0
+      - Width={{$Vertical?skip():116}}
+      - CornerRadius=0
+      - Background:=<ImageBrush Stretch="Fill" ImageSource="$StartPill" />
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - Background@InactiveNormal=Transparent
+      - Background@InactivePointerOver:=<ImageBrush Stretch="Fill" ImageSource="$StartHover" />
+      - Background@InactivePressed:=<ImageBrush Stretch="Fill" ImageSource="$StartPressed" />
+      - Background@ActiveNormal:=<ImageBrush Stretch="Fill" ImageSource="$StartPressed" />
+      - Background@ActivePointerOver:=<ImageBrush Stretch="Fill" ImageSource="$StartHover" />
+      - Background@ActivePressed:=<ImageBrush Stretch="Fill" ImageSource="$StartPressed" />
+      - Margin=0
+      - HorizontalAlignment=Stretch
+      - VerticalAlignment=Stretch
+      - Width=Auto
+      - Height=Auto
+      - CornerRadius=0
+      - BorderThickness=0
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon
+    styles:
+      - Visibility=Collapsed
+  - target: SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Grid > Border#BackgroundElement, SearchUx.SearchUI.SearchButtonRootGrid#SearchBoxButtonRootPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - Background=#4AFFFFFF
+      - Background@InactivePointerOver=#5CFFFFFF
+      - Background@InactivePressed=#3AFFFFFF
+      - BorderThickness=0
+      - CornerRadius=16
+  - target: Border#SearchPillBackgroundElement
+    styles:
+      - Background=#4AFFFFFF
+      - BorderThickness=0
+      - CornerRadius=16
+  - target: TextBlock#SearchBoxTextBlock
+    styles:
+      - Text=Search anything
+      - Foreground=#E6FFFFFF
+  - target: Grid#DynamicSearchBoxGleamContainer
+    styles:
+      - Visibility=Collapsed
+  - target: Grid#IconPanel@RunningIndicatorStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Border#BackgroundElement
+    styles:
+      - Background@ActiveRunningIndicator=#30FFFFFF
+      - BorderBrush@ActiveRunningIndicator=#40FFFFFF
+      - CornerRadius=6
+  - target: Rectangle#RunningIndicator
+    styles:
+      - Fill=#D0FFFFFF
+  - target: TextBlock#LabelControl
+    styles:
+      - Foreground=White
+  - target: TextBlock#TimeInnerTextBlock
+    styles:
+      - Foreground=White
+  - target: TextBlock#DateInnerTextBlock
+    styles:
+      - Foreground=White
+  - target: SystemTray.TextIconContent > Grid > SystemTray.AdaptiveTextBlock#Base > TextBlock
+    styles:
+      - Foreground=White
+  - target: SystemTray.BatteryIconContent > Grid#ContainerGrid > StackPanel > TextBlock
+    styles:
+      - Foreground=White
+  - target: SystemTray.BatteryIconContent > Grid#ContainerGrid > StackPanel > Grid > TextBlock[1]
+    styles:
+      - Foreground=White
