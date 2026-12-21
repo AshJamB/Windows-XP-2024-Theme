@@ -24,6 +24,8 @@ Comes in two variants, both matched to colours sampled from the concept video:
 ## Repository layout
 
 ```
+install.bat               Installer (images, settings, clipboard)
+uninstall.bat             Restores your previous settings and removes C:\XP2024
 assets/
   start-pill.png          Start button, light variant (green)
   start-pill-dark.png     Start button, dark variant (blue)
@@ -37,19 +39,58 @@ preview/
   start-button-states.png
 ```
 
-## Installation
+## Requirements
+
+- Windows 11
+- [Windhawk](https://windhawk.net) (free)
+
+## Quick install
+
+1. Download or clone this repo and open the folder.
+2. Double-click **`install.bat`** and follow the prompts. It will:
+   - ask whether you want the **Light** or **Dark** version
+   - copy the Start button images to `C:\XP2024\`
+   - back up your current taskbar settings (so `uninstall.bat` can restore them)
+   - set the taskbar alignment to **Left**, and offer to switch Windows to **Dark** mode
+   - check for Windhawk (and open windhawk.net if it's missing) and warn you if Start11 is installed
+   - copy the theme config to your clipboard and restart Explorer
+3. Finish in Windhawk:
+   1. Install the **Windows 11 Taskbar Styler** mod (Explore tab, search "Taskbar Styler").
+   2. Click **Details**, then the **Settings** tab.
+   3. Turn on **Textual mode**.
+   4. Clear the text box, press **Ctrl+V**, then **Save settings**.
+
+The taskbar updates as soon as you save.
+
+### Switching between Light and Dark
+
+Paste the other config from the `config/` folder into the Taskbar Styler's text box, or run `install.bat` again and pick the other option (your original settings backup is kept).
+
+### If you use Start11
+
+Turn off **"Let Start11 enhance the taskbar"** in Start11, or the two will clash.
+
+## Uninstall
+
+1. In Windhawk, turn off the **Windows 11 Taskbar Styler** mod (or clear its settings and save).
+2. Double-click **`uninstall.bat`**. It restores your previous taskbar alignment and light/dark setting, deletes `C:\XP2024\` and restarts Explorer.
+
+## Manual install
+
+If you'd rather not run a script:
 
 1. Install [Windhawk](https://windhawk.net) and the **Windows 11 Taskbar Styler** mod.
-2. Copy the four `start-*.png` images from `assets/` into `C:\XP2024\`. The configs expect them there; to use another location, change the `StartPill`, `StartHover` and `StartPressed` constants at the top of the config.
+2. Copy the four `start-*.png` images from `assets/` into `C:\XP2024\`. To use another location, change the `StartPill`, `StartHover` and `StartPressed` constants at the top of the config.
 3. In Windows Settings:
    - **Personalisation → Taskbar → Taskbar behaviours → Taskbar alignment:** Left
    - **Personalisation → Colours → Choose your mode:** Custom, with **Windows mode:** Dark
-4. If Start11 is installed, turn off **"Let Start11 enhance the taskbar"** so it doesn't conflict.
-5. In Windhawk, open **Windows 11 Taskbar Styler → Details → Settings**, switch on **Textual mode**, paste in the contents of the config for the variant you want, and click **Save settings**.
+4. Paste the config for the variant you want into the Taskbar Styler's **Textual mode** and save, as in the quick install.
 
-To switch variants, paste the other config in place of the current one.
+## Troubleshooting
 
-If the Start button still shows old images after updating them, restart **Windows Explorer** from Task Manager (Windows caches images that are already on screen).
+- **Start button shows old images after an update:** restart **Windows Explorer** from Task Manager. Windows caches images that are already on screen.
+- **Start button is blank:** check the four `start-*.png` files are in `C:\XP2024\`.
+- **Nothing changes after saving in Windhawk:** make sure the mod's toggle is on and Textual mode was on when you pasted.
 
 ## Known limitations
 
