@@ -2,6 +2,8 @@
 
 A Windows 11 taskbar theme that recreates the look of the **"Windows XP 2024 Edition"** concept video by designer **AR 4789**, built for the [Windows 11 Taskbar Styler](https://windhawk.net/mods/windows-11-taskbar-styler) mod in [Windhawk](https://windhawk.net).
 
+> Made by Ash ([AshJam](https://jamshark.co.uk)). Free to use. If it brightens up your desktop, you can [buy me a coffee](https://buymeacoffee.com/ashjam) ☕
+
 Comes in two variants, both matched to colours sampled from the concept video:
 
 | Variant | Taskbar | Start button | Search box |
